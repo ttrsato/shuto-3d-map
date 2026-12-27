@@ -536,7 +536,7 @@
   <h3>見方</h3>
   <ul>
     <li>◆＝ジャンクション　●＝出入口（寄ると名前が出ます）　P＝海ほたるPA（経路の入口・出口には選べません）</li>
-    <li>筒＝トンネル区間（地下）。地面が半透明なので透けて見えます。アクアラインの筒は東京湾の海底トンネルで、海ほたるPAで地上に出て、そこから橋で木更津へ渡ります</li>
+    <li>筒＝トンネル区間。山手トンネルのような都心の地下トンネルや、アクアラインの海底トンネル、羽田・川崎航路など港湾・河川の下を通るトンネルは、地面・海の下の筒として描き、地面が半透明なので透けて見えます。一方、高尾山トンネル（圏央道）や小田原西IC手前（小田原厚木道路）のような山地・丘陵を抜ける山岳トンネルは、地形を描かない代わりに、地面の下に潜らせず空中に浮かぶ筒として描きます（高架区間と同程度の高さで、坑口で段差なくつながります）。アクアラインの筒は東京湾の海底トンネルで、海ほたるPAで地上に出て、そこから橋で木更津へ渡ります</li>
     <li>黒い面＝海。湾岸線などが海の上・沿岸を通るのが分かります。寄ると、主要な河川・運河・皇居のお堀・大きな池が海と同じ黒で現れます（豊洲・晴海・有明の埋立地の形など）。C1の下の日本橋川や外濠・弁慶濠、路線の真下や脇を通る幅の狭い川（目黒川・神田川・小名木川・仙台堀川・大横川・横十間川・京浜運河・大岡川・綾瀬川・黒目川・境川など、圏央道・外環道・放射路線と交わる川も含む）も描かれます。河口では海と色の段差なくつながって見え、境目の線も描きません（川岸の輪郭は残ります）。「表示」パネルの「水域を海と同じ色にする」をオフにすると、水面が陸地より明るい青になり、河口では川の青と海の黒の色の段差が残ります（初期値はオン）</li>
     <li>線の端が細く消える所は、一般道へ降りる出入口ランプや、他の高速への接続部です（関越道は鶴ヶ島JCT、東北道は久喜白岡JCT、常磐道はつくばJCT、東関東道は大栄JCT、富津館山道は富浦IC、東名は厚木IC、中央道は八王子JCT、西湘バイパスは東が大磯東IC、西が箱根口IC（石橋IC方面へ続きますが、そちらは描いていません）、新湘南バイパスは西が茅ヶ崎海岸IC（大磯方面は未開通）で終わります）</li>
     <li>グレー＝通行止め・廃止・未開通区間。未開通は圏央道の多古IC〜松尾横芝IC、外環道の大泉JCTから東名方面への南延伸、横浜環状南線・横浜湘南道路（釜利谷JCT〜戸塚〜藤沢IC。藤沢ICで新湘南バイパスに接続します）で、経路検索では通りません。そのため圏央道の環は多古〜松尾横芝で途切れています</li>
@@ -547,7 +547,7 @@
   <p>OpenStreetMapから、首都高速に加えて、圏央道（茅ヶ崎JCT〜海老名JCT〜八王子JCT〜鶴ヶ島JCT〜久喜白岡JCT〜つくばJCT〜大栄JCT〜多古ICと、松尾横芝IC〜東金JCT〜茂原〜木更津JCT）、外環道（大泉JCT〜美女木JCT〜川口JCT〜三郷JCT〜京葉JCT〜高谷JCT）、放射路線として関越道（練馬IC〜大泉JCT〜鶴ヶ島JCT）、東北道（川口JCT〜浦和IC〜久喜白岡JCT）、常磐道（三郷JCT〜柏IC〜谷田部IC〜つくばJCT）、東関東道（高谷JCT〜湾岸市川IC〜成田JCT〜大栄JCT、新空港道は成田ICまで）、京葉道路（篠崎IC〜京葉JCT〜宮野木JCT〜千葉東JCT〜蘇我IC）、千葉東金道路（千葉東JCT〜東金JCT）、館山道（蘇我IC〜市原IC〜木更津JCT〜木更津南JCT〜君津IC〜富津竹岡IC）、富津館山道路（富津竹岡IC〜富津金谷IC〜鋸南保田IC〜鋸南富山IC〜富浦IC）、横浜・横須賀方面の第三京浜道路・横浜新道・横浜横須賀道路、東京湾アクアライン・連絡道、東名高速道路（東京IC〜厚木IC）、小田原厚木道路（厚木IC〜厚木西IC〜伊勢原IC〜平塚IC〜大磯IC〜二宮IC〜小田原東IC〜荻窪IC〜小田原西IC）、西湘バイパス（大磯東IC〜大磯港IC〜大磯西IC〜西湘二宮IC〜橘IC〜国府津IC〜酒匂IC〜小田原IC〜早川IC〜箱根口IC。相模湾の海岸沿いを通ります）、新湘南バイパス（茅ヶ崎海岸IC〜茅ヶ崎西IC〜茅ヶ崎中央IC〜藤沢IC。茅ヶ崎JCTで圏央道に接続し、藤沢IC〜茅ヶ崎JCT間は圏央道の一部でもあります）、中央自動車道（高井戸IC〜八王子JCT）を抜き出したものです。未開通区間はOSMで建設中として描かれている形状だけをグレーで入れています（圏央道 多古IC〜松尾横芝IC、外環道の大泉JCT〜東名JCT方面、横浜環状南線・横浜湘南道路の釜利谷JCT〜戸塚〜藤沢IC。藤沢ICで新湘南バイパスの開通区間と接します）。放射路線は圏央道の各JCTで終わり、それ以遠（関越道の前橋方面、東北道の宇都宮方面、常磐道の水戸方面、東関東道の大栄JCT以北、富津館山道路の富浦IC以南）や、千葉外房有料道路・銚子連絡道路・保土ヶ谷バイパス・新東名高速道路などの他の道路や、新湘南バイパスの茅ヶ崎海岸ICから西の大磯方面（未開通。西湘バイパスとはまだつながっていません）や、西湘バイパスの箱根口ICから石橋IC方面・箱根方面は含みません（小田原厚木道路は小田原西IC付近で西湘バイパスに、厚木ICで東名高速道路に接続します。西湘バイパスの大磯東IC・大磯港IC・大磯西ICと小田原厚木道路の大磯ICは直接つながっておらず、一般道経由になります。圏央道とは直接接続していません）。高さはbridge / tunnel / layerタグからの相対表現で、実測ではありません。距離は上下線・ランプを含む描画wayの総延長です。経路はwayの向き（一方通行。対面通行区間は双方向）を辿る最短距離で、料金・渋滞・規制は考慮していません。</p>
   <p>出典と取得方法：道路・海岸線・出入口等のデータはOpenStreetMap（© OpenStreetMap contributors、<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>）から、Overpass APIで2026年12月25日〜27日に取得したものです（対象範囲を広げるたびに再取得しており、道路データの最終取得は2026年12月27日です）。海岸線と水域（河川・運河・お堀・池）は2026年12月27日に再取得し、西湘バイパス・新湘南バイパスと相模湾岸部（大磯港〜早川）の海岸線も同日に取得しました。</p>
   <p>抽出条件：対象路線の名称・refに一致する highway=motorway のwayを中心に、それらに接続する highway=motorway_link（出入口・JCTのランプや路線同士の連結路）を含め、対象外路線の本線は含めていません（小田原厚木道路はOSMで highway=trunk とされている区間が大半のため、その区間と trunk_link のランプも対象にしています）。未開通・建設中・廃止区間は、OSMで建設中・通行止め等として描かれている形状だけをグレー表示で含め、経路検索の対象から外しています。JCT・出入口マーカーは highway=motorway_junction ノードのうち対象way上（またはランプ端の近傍）にあるものを抽出し、同名の近接ノードは1地点に統合しています。陸地はOSMの海岸線（natural=coastline）から作ったポリゴンで、東京湾岸部（横浜〜豊洲・晴海・有明〜千葉港）と相模湾岸部（大磯港〜小田原・早川。西湘バイパスが海岸沿いを通る区間）は輪郭を細かく、それ以外は粗く単純化しています。水域は natural=water／waterway=riverbank のポリゴンから抜いたもので、河川は推定幅28m以上かつ面積0.005km²以上、運河は推定幅14m以上かつ0.002km²以上、お堀は0.002km²以上、湖・池は0.008km²以上、貯水池は0.08km²以上を採用し（小さな水路・用水路・小さい池は含みません）、隣接する区間同士を結合して輪郭を単純化しています。加えて、路線から約250m以内を通る川・運河・お堀は幅によらず採用しています（目黒川・神田川・小名木川・仙台堀川・大横川・横十間川・京浜運河・大岡川・綾瀬川・境川など）。OSMに水面ポリゴンが無く中心線だけが描かれている区間（目黒川・神田川・綾瀬川・黒目川・都川・鹿島川など）については、OSMの河川中心線を、その川の水面ポリゴンから推定した幅（大岡川はOSMの幅タグ20m）で膨らませて水面を補っています。水域は全体表示では出さず、寄った時だけ現れます。河口部では水面の色は一様なまま、海と川の境目に当たる線だけを描かないよう加工しています（海岸線が水域を横切る区間と、水域ポリゴンの輪郭のうち海に接する辺・水域同士の継ぎ目を、区間を約25mに分けて海岸線・陸地との位置関係で判定して落としています。川岸の輪郭と、岸に沿う海岸線は残ります）。</p>
-  <p>加工内容：路線ごとに色分けし、wayの頂点を約65m間隔に再サンプリングしてCatmull-Rom曲線で平滑化しています（元の形状からの逸脱は35mまで）。高さはbridge / tunnel / layerタグから決めた相対値を接続関係に沿って拡散平滑化したもので、実測の標高ではありません。トンネル区間は地下の筒として描いています。ラベルはズームと衝突回避で間引いて表示します。この派生データはODbLの下で提供可能です（再利用の際はOpenStreetMapへの帰属表示とODbLの条件に従ってください）。</p>
+  <p>加工内容：路線ごとに色分けし、wayの頂点を約65m間隔に再サンプリングしてCatmull-Rom曲線で平滑化しています（元の形状からの逸脱は35mまで）。高さはbridge / tunnel / layerタグから決めた相対値を接続関係に沿って拡散平滑化したもので、実測の標高ではありません。トンネル区間は筒として描いています（都心の地下・海底・港湾や河川の下のトンネルは地面・海の下の筒、山地・丘陵を抜ける山岳トンネルは地形を描かない代わりに空中に浮かぶ筒として描き分けています。短いアンダーパス等は地下のままです）。ラベルはズームと衝突回避で間引いて表示します。この派生データはODbLの下で提供可能です（再利用の際はOpenStreetMapへの帰属表示とODbLの条件に従ってください）。</p>
   <h3>非公式・免責</h3>
   <p>本ページは非公式であり、首都高速道路株式会社・NEXCO各社等とは関係ありません。高さは相対表現で実測値ではありません。未開通区間はグレー表示です。データは取得時点（2026年12月）のもので、実際の運転や経路判断には使わないでください。</p>
   <h3>ライセンス</h3>
@@ -596,9 +596,9 @@
   </div>
   <div class="legendNote">オン（初期値）にすると、河川・運河・お堀・池の水面が海と同じ黒になり、河口で色の段差なく海とつながって見えます。川岸の輪郭は残るので、川の形は輪郭で読めます。初期値はオンです。オフにすると陸地より明るい青になります。</div>
   <h3>路線（タップで全体表示）</h3>
-  <div class="legendNote">◆＝ジャンクション　●＝出入口（寄ると名前表示）　P＝海ほたるPA<br>筒＝トンネル区間（地下・海底）　黒い面＝海<br>グレー＝通行止め・廃止・未開通（八重洲線は長期通行止め。圏央道多古〜松尾横芝、外環道南延伸、横浜環状南線・湘南道は未開通で経路検索対象外）<br>距離は上下線・ランプ含む描画way総延長</div>
+  <div class="legendNote">◆＝ジャンクション　●＝出入口（寄ると名前表示）　P＝海ほたるPA<br>筒＝トンネル区間（地下・海底の筒／山岳トンネルは空中に浮かぶ筒）　黒い面＝海<br>グレー＝通行止め・廃止・未開通（八重洲線は長期通行止め。圏央道多古〜松尾横芝、外環道南延伸、横浜環状南線・湘南道は未開通で経路検索対象外）<br>距離は上下線・ランプ含む描画way総延長</div>
   <div id="chips"></div>
-  <p class="settingsNote">筒はトンネル区間（地下）、黒い面は海、グレーは通行止め・廃止・未開通区間。高さは bridge / tunnel / layer タグからの相対表現で、実測ではありません。<br>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>／データは<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a></p>
+  <p class="settingsNote">筒はトンネル区間（地下・海底の筒／山岳トンネルは空中に浮かぶ筒）、黒い面は海、グレーは通行止め・廃止・未開通区間。高さは bridge / tunnel / layer タグからの相対表現で、実測ではありません。<br>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>／データは<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a></p>
 </nav>
 
 <button type="button" id="compass" aria-label="北を上にする" title="クリックで北を上にする"><span class="arrow" id="compassArrow" aria-hidden="true">▲</span>N</button>
@@ -633,8 +633,19 @@
        平滑化して連続関数にする（坑口・JCT で段差なく上下する）
      ================================================================ */
   var SPACING = 0.065;
-  function wayTarget(w) {
-    if (w.k === 2) return -0.52 + Math.min(w.h + 1, 0) * 0.15;  // トンネル: 地下
+  /* 山岳トンネル判定（下の classifyTunnels で way ごとに決める）。
+     山地・丘陵を抜けるトンネルは地形を描かない代わりに、地面の下へ
+     潜らせず高架と同程度の高さに浮かぶ筒として描く。都心の地下・
+     海底・港湾や河川の下のトンネルは従来どおり地下・海底の筒 */
+  var mountainWay = {};        // way index -> true（山岳トンネル）
+  var tunnelChainInfo = [];    // 検証・分類一覧用 {group, km, lon, lat, mountain}
+  function wayTarget(w, wi) {
+    if (w.k === 2) {
+      /* 山岳トンネル: 筒（半径0.1、ハロー0.165）全体が地面より上に
+         見える高さ。高架 layer=1 の目標値0.29と同程度 */
+      if (mountainWay[wi]) return 0.32;
+      return -0.52 + Math.min(w.h + 1, 0) * 0.15;  // 地下・海底トンネル
+    }
     if (w.h < 0) return 0.05;
     return 0.16 + w.h * 0.13;                                    // layer が大きいほど高く
   }
@@ -652,6 +663,99 @@
       (endMap[e[0][2]] = endMap[e[0][2]] || []).push({ way: wi, end: e[1] });
     });
   });
+  /* ================================================================
+     トンネルの分類：山岳（丘陵・山地を抜ける）／地下・海底
+     全路線のトンネル way を連続チェーンに連結し、路線・場所・
+     チェーン長で判定する。根拠は次のとおり。
+     山岳（空中に浮かぶ筒）:
+       - 圏央道の西側（相模原〜八王子〜高尾山〜あきる野〜日の出〜
+         青梅の山地）と千葉側房総丘陵（木更津東〜市原鶴舞〜茂原〜
+         東金）の長いチェーン
+       - 横浜横須賀道路（別所〜港南台〜朝比奈〜逗子〜浦賀の丘陵）、
+         館山道の富津竹岡付近、富津館山道路（房総の山地）、
+         小田原厚木道路（大磯〜国府津〜小田原西の丘陵）、
+         横浜環状南線・横浜湘南道路（未開通、横浜南部の丘陵）
+       - 横浜の丘陵を抜ける短めのもの：湾岸線の並木付近、
+         K2三ツ沢線、第三京浜の常盤台、
+         横浜新道の峰岡、東名の綾瀬（大和トンネル付近）
+     地下・海底（従来どおり地面・海の下の筒）:
+       - C1・C2山手トンネル・八重洲線・1/3/4号線・S2埼玉新都心など
+         都心・市街地の地下トンネル、K7横浜北線・北西線（都市トンネル）、
+         K6川崎線・湾岸線の羽田／川崎航路／東京港など港湾の下、
+         アクアラインの海底トンネル、外環道（千葉区間と未開通の
+         南延伸の大深度トンネル）、K1横羽線の横浜公園・石川町付近
+         （横浜市街地のトンネルで坑口が低く、筒が半分沈むため地下扱い）
+       - 平地の短いアンダーパス・掘割等（常磐道・東関東道・京葉道路・
+         千葉東金道・東北道・関越道、圏央道の桶川・川島・多古（未開通）・
+         茨城側など）と、上記山岳路線でもごく短い区間
+         （西湘バイパスの数十mの区間、K3狩場線の短い区間など）は
+         地下のままにして、短い筒が地上に浮いて見えないようにする
+     ================================================================ */
+  function isMountainChain(groupId, km, lon, lat) {
+    switch (groupId) {
+      case "E16": case "FTT": case "E85": case "YKS":
+        return km >= 0.15;
+      case "K2": case "YSD": case "E83": case "E1":
+        return km >= 0.24;
+      case "E14":   // 館山道：富津竹岡付近の山地のみ（市原・木更津側は平地）
+        return lat < 35.25 && km >= 0.24;
+      case "B":     // 湾岸線：並木付近の丘陵のみ（羽田・川崎航路等は海底・港湾下）
+        return lon < 139.66 && km >= 0.24;
+      case "C4":    // 圏央道：西側山地と房総丘陵のみ（桶川・川島・多古・茨城側は平地）
+        return km >= 0.24 &&
+          ((lon < 139.45 && lat > 35.45) || (lon > 139.95 && lat < 35.62));
+      default:
+        return false;
+    }
+  }
+  (function classifyTunnels() {
+    var visited = {};
+    DATA.ways.forEach(function (w, wi) {
+      if (w.k !== 2 || visited[wi]) return;
+      var gi = w.g;
+      visited[wi] = true;
+      var chain = [{ way: wi, rev: false }];
+      function extend(front) {
+        for (;;) {
+          var cur = front ? chain[0] : chain[chain.length - 1];
+          var v = wayVerts[cur.way];
+          var key = front
+            ? (cur.rev ? v[v.length - 1][2] : v[0][2])
+            : (cur.rev ? v[0][2] : v[v.length - 1][2]);
+          var cands = (endMap[key] || []).filter(function (e) {
+            return e.way !== cur.way && DATA.ways[e.way].k === 2 &&
+              DATA.ways[e.way].g === gi;
+          });
+          if (cands.length !== 1 || visited[cands[0].way]) break;
+          visited[cands[0].way] = true;
+          var item = { way: cands[0].way, rev: front ? cands[0].end === 0 : cands[0].end === 1 };
+          if (front) chain.unshift(item); else chain.push(item);
+        }
+      }
+      extend(false); extend(true);
+      var km = 0, sumLon = 0, sumLat = 0, nPts = 0;
+      chain.forEach(function (c) {
+        var p = DATA.ways[c.way].p;
+        for (var i = 0; i < p.length; i += 2) {
+          sumLon += p[i]; sumLat += p[i + 1]; nPts++;
+          if (i + 2 < p.length) {
+            km += Math.hypot((p[i + 2] - p[i]) * 90.3,
+              (p[i + 3] - p[i + 1]) * 110.57);
+          }
+        }
+      });
+      var lon = sumLon / nPts, lat = sumLat / nPts;
+      var mountain = isMountainChain(DATA.groups[gi].id, km, lon, lat);
+      if (mountain) {
+        chain.forEach(function (c) { mountainWay[c.way] = true; });
+      }
+      tunnelChainInfo.push({
+        group: DATA.groups[gi].id, km: km, lon: lon, lat: lat,
+        mountain: mountain, ways: chain.map(function (c) { return c.way; })
+      });
+    });
+  })();
+
   /* 末端（次数1）の端点は、一般道へ降りる出入口ランプや他高速への
      接続部、廃止区間の切り口。ぶつ切りにならないよう描画時に
      テーパー＋フェードさせる（ribbonGeometry / discGeometry） */
@@ -706,21 +810,21 @@
   }
 
   var px = [], pz = [], tSum = [], tW = [], nbr = [], keyToNode = {};
-  function nodeForVertex(v, w) {
+  function nodeForVertex(v, w, wi) {
     var idx = keyToNode[v[2]];
     if (idx === undefined) {
       idx = px.length; keyToNode[v[2]] = idx;
       px.push(v[0]); pz.push(v[1]); tSum.push(0); tW.push(0); nbr.push([]);
     }
     var wt = w.k === 1 ? 1 : 3;
-    tSum[idx] += wayTarget(w) * wt; tW[idx] += wt;
+    tSum[idx] += wayTarget(w, wi) * wt; tW[idx] += wt;
     return idx;
   }
-  function newNode(x, z, w) {
+  function newNode(x, z, w, wi) {
     var idx = px.length;
     px.push(x); pz.push(z);
     var wt = w.k === 1 ? 1 : 3;
-    tSum.push(wayTarget(w) * wt); tW.push(wt); nbr.push([]);
+    tSum.push(wayTarget(w, wi) * wt); tW.push(wt); nbr.push([]);
     return idx;
   }
   var wayDense = DATA.ways.map(function (w, wi) {
@@ -733,14 +837,14 @@
       var len = Math.hypot(b[0] - a[0], b[1] - a[1]);
       var n = Math.max(1, Math.round(len / SPACING));
       for (var j = 0; j < n; j++) {
-        if (j === 0) dense.push(nodeForVertex(a, w));
+        if (j === 0) dense.push(nodeForVertex(a, w, wi));
         else {
           crPoint(ext[i], ext[i + 1], ext[i + 2], ext[i + 3], j / n, tmp);
-          dense.push(newNode(tmp[0], tmp[1], w));
+          dense.push(newNode(tmp[0], tmp[1], w, wi));
         }
       }
     }
-    dense.push(nodeForVertex(v[v.length - 1], w));
+    dense.push(nodeForVertex(v[v.length - 1], w, wi));
     for (var s = 0; s < dense.length - 1; s++) {
       var u = dense[s], q = dense[s + 1];
       if (u === q) continue;
@@ -823,6 +927,8 @@
       var fv = wayVerts[first.way], lv = wayVerts[last.way];
       chains.push({
         pts: pts, segNames: segNames, segClosed: segClosed, closed: closed,
+        mountain: chain.some(function (c) { return mountainWay[c.way]; }),
+        wayIdx: chain.map(function (c) { return c.way; }),
         startKey: first.rev ? fv[fv.length - 1][2] : fv[0][2],
         endKey: last.rev ? lv[0][2] : lv[lv.length - 1][2]
       });
@@ -1290,6 +1396,39 @@
         animating: !!northAnim,
         arrowTransform: document.getElementById("compassArrow").style.transform
       };
+    },
+    /* 検証用：トンネル分類（山岳＝浮かぶ筒／地下・海底）と筒中心の高さ。
+       高さはチェーンの密点列 H の平均・最小（地面=0、筒半径0.1） */
+    tunnels: function () {
+      var byGroup = {};
+      var list = tunnelChainInfo.map(function (c) {
+        var sum = 0, mn = Infinity, n = 0;
+        c.ways.forEach(function (wi) {
+          wayDense[wi].forEach(function (node) {
+            sum += H[node]; if (H[node] < mn) mn = H[node]; n++;
+          });
+        });
+        var rec = {
+          group: c.group, km: Math.round(c.km * 100) / 100,
+          lon: Math.round(c.lon * 1000) / 1000,
+          lat: Math.round(c.lat * 1000) / 1000,
+          mountain: c.mountain,
+          meanH: Math.round(sum / n * 1000) / 1000,
+          minH: Math.round(mn * 1000) / 1000
+        };
+        var g = byGroup[c.group] || (byGroup[c.group] = {
+          mountainChains: 0, mountainKm: 0,
+          undergroundChains: 0, undergroundKm: 0
+        });
+        if (c.mountain) { g.mountainChains++; g.mountainKm += c.km; }
+        else { g.undergroundChains++; g.undergroundKm += c.km; }
+        return rec;
+      });
+      Object.keys(byGroup).forEach(function (k) {
+        byGroup[k].mountainKm = Math.round(byGroup[k].mountainKm * 10) / 10;
+        byGroup[k].undergroundKm = Math.round(byGroup[k].undergroundKm * 10) / 10;
+      });
+      return { byGroup: byGroup, chains: list };
     },
     /* 検証用：水域の色切替の状態 */
     water: function () {
@@ -2155,19 +2294,36 @@
     }
 
     [false, true].forEach(function (closed) {
-      var list = chains.filter(function (c) { return c.closed === closed; });
+     [false, true].forEach(function (mountain) {
+      var list = chains.filter(function (c) {
+        return c.closed === closed && !!c.mountain === mountain;
+      });
       if (!list.length) return;
       var colHex = closed ? CLOSED_COLOR : g.color;
       var col = new THREE.Color(colHex);
-      /* 筒の外側の淡いハロー（全体表示でも地下区間が分かるように） */
+      /* 山岳トンネルは空中に浮かぶ筒なので、高架と同じく地面への
+         落影を置いて「浮いている」ことが読めるようにする。
+         描画順も地上の線と同列（地下の筒の覆い groundVeil より後）に
+         して、地下の筒のような薄い覆いがかからないようにする */
+      if (mountain) {
+        var mWays = [];
+        list.forEach(function (c) { mWays = mWays.concat(c.wayIdx); });
+        var mShadowOpts = { opacity: 0.55, fadeBelow: 1, fog: true };
+        add(ribbonGeometry(mWays, function () { return 0.34; }, "ground"),
+          reg(gradientMaterial(0x02060d, mShadowOpts), 0.55, 0.06, "glow"), 4);
+        add(discGeometry(mWays, function () { return 0.17; }, "ground"),
+          reg(gradientMaterial(0x02060d, Object.assign({ radial: true }, mShadowOpts)), 0.55, 0.06, "glow"), 4);
+      }
+      /* 筒の外側の淡いハロー（全体表示でもトンネル区間が分かるように） */
       add(tubeGeometry(list, 0.165, 10, true),
         reg(new THREE.MeshBasicMaterial({
           color: col, transparent: true, opacity: 0.05, depthWrite: false,
           blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false
-        }), 0.05, 0.008, "glow"), 5);
+        }), 0.05, 0.008, "glow"), mountain ? 11 : 5);
       /* 筒本体 */
       var tubeGeo = tubeGeometry(list, 0.1, 12, true);
-      var tube = add(tubeGeo, reg(tubeMaterial(colHex), 1, 0.07, "tunnelTube"), 6);
+      var tube = add(tubeGeo, reg(tubeMaterial(colHex), 1, 0.07, "tunnelTube"),
+        mountain ? 12 : 6);
       tube.userData = {
         group: gi, segNames: tubeGeo.userData.segNames, segKinds: null,
         segClosed: tubeGeo.userData.segClosed, facesPerSeg: 24
@@ -2180,12 +2336,13 @@
         reg(fadeMaterial(new THREE.MeshBasicMaterial({
           color: col.clone().lerp(new THREE.Color(0xffffff), 0.1),
           transparent: true, opacity: 0.5, depthWrite: false
-        }), 0.45), 0.5, 0.04, "tunnelCenter"), 7);
+        }), 0.45), 0.5, 0.04, "tunnelCenter"), mountain ? 13 : 7);
       /* 車目線のトンネル内専用の内壁シェル（通常は非表示。
          地上・外の線より後に描き、深度でそれらを壁の向こうに隠す）。
-         対向車線の筒は中心線が近く筒同士が重なるため、その内壁が
-         自分の筒を横切って視界を塞がないよう、チェーンごとに分けて
-         走行中の筒だけを表示する（updateDriverCamera） */
+         山岳トンネルでも筒の高さに追随するので、車目線では従来どおり
+         内壁に囲まれる。対向車線の筒は中心線が近く筒同士が重なるため、
+         その内壁が自分の筒を横切って視界を塞がないよう、チェーンごとに
+         分けて走行中の筒だけを表示する（updateDriverCamera） */
       var interiorMat = tunnelInteriorMaterial(colHex);
       list.forEach(function (chain) {
         var interior = add(tubeGeometry([chain], 0.096, 16, true),
@@ -2205,7 +2362,8 @@
         reg(fadeMaterial(new THREE.MeshBasicMaterial({
           color: col.clone().lerp(new THREE.Color(0xffffff), 0.35),
           transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide
-        }), 0.85), 0.95, 0.05, "portal"), 9);
+        }), 0.85), 0.95, 0.05, "portal"), mountain ? 13 : 9);
+     });
     });
     groupEntries.push(entry);
   });
@@ -2619,7 +2777,7 @@
     document.getElementById("infoRouteBtns").style.display = "none";
     if (gi < 0) { infoDetail.style.display = "none"; return; }
     var g = DATA.groups[gi];
-    var kindLabel = kind === 1 ? "ランプ区間" : kind === 2 ? "トンネル区間（筒・地下）" : "本線";
+    var kindLabel = kind === 1 ? "ランプ区間" : kind === 2 ? "トンネル区間（筒）" : "本線";
     var title = wayName && wayName !== g.name ? wayName : g.name;
     var meta = g.label + " ／ " + kindLabel + " ／ 描画延長 約" + g.km + "km（上下線・ランプ含む）";
     if (g.id === "Y") {
