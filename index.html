@@ -514,7 +514,7 @@
     <li>キーボード（PC）：←→↑↓で画面の向きへ移動（押し続けると滑らかに動き続け、寄るほど細かく動きます）。Shift+←→で回転、Shift+↑↓で傾き、＋／−（PageUp／PageDownでも可）でズーム。追従視点では←→で車の周りを回転し↑↓で傾き（「追従：進行方向を上」がオンのとき←→は一時的なずれで、離すと進行方向が上に戻ります）、車目線では←→↑↓で周りを見回します</li>
     <li>ESCキー：開いている「表示」「経路」ヘルプのパネルや選択情報カードを閉じます。もう一度押すと、表示中の経路をキャンセルして通常表示に戻ります（走行中・一時停止中・到着後も同じ。入口・出口の選択は保持されるので、「経路」から再表示できます）</li>
     <li>Fキー：選択されているものを画面いっぱいに収まるよう表示します（未出発の経路、出入口／JCTの周辺、強調表示中の路線の順）。何も選択されていないときは視点リセットで初期表示に戻ります。経路の走行中・一時停止中は何もしません（到着後は経路全体の表示に戻れます）</li>
-    <li>線・マーカーをタップ：路線名・出入口名を表示して強調</li>
+    <li>線・マーカーをタップ：路線名・出入口名を表示して強調（ズームアウトしていても、線の近くをタップすれば一番近い路線が選ばれます）</li>
     <li>「表示」パネルの路線をタップ：パネルを閉じて、その路線全体が画面いっぱいに収まるよう移動し、強調表示します。JCT・出入口の表示切替、傾き・高低差、自動回転も「表示」の中です</li>
     <li>「表示」「経路」ヘルプのパネルは、パネルの外（地図）をタップすると閉じます（ドラッグで地図を動かしても閉じません）</li>
   </ul>
@@ -1192,6 +1192,10 @@
     },
     selectedGroup: function () {
       return typeof selected !== "undefined" ? selected : -1;
+    },
+    /* 検証用：画面座標での路線タップ判定（最寄り路線と画面距離px） */
+    pick: function (x, y) {
+      return typeof pickRouteAt === "function" ? pickRouteAt(x, y) : null;
     },
     selectedMarker: function () {
       return typeof selectedJunction !== "undefined" && selectedJunction
@@ -2679,6 +2683,90 @@
     markersDirty = true;
   }
 
+  /* 路線タップの画面距離判定。
+     ズームアウトすると線が数px幅になり、メッシュへのレイキャストでは
+     指で狙いにくい。そこで全区間の中心線を画面座標へ投影し、タップ
+     位置から画面上で最も近い路線を選ぶ。許容距離は地図上の距離では
+     なく画面ピクセルで決めるので、ズームによらず同じ感覚で触れる。
+     線の見た目の半幅ぶんは距離から差し引く（寄ったときにリボンや筒の
+     端を触っても選べ、見えている線の上ならその線が優先される）。
+     ほぼ同距離のときだけ、本線＞トンネル＞ランプ、開通＞通行止めの
+     順に優先して、JCT付近で意図しない区間を拾いにくくする */
+  var PICK_TOLERANCE_PX = 28;
+  var pickSegA = [], pickSegB = [], pickSegGroup = [], pickSegKind = [],
+      pickSegClosed = [], pickSegName = [], pickSegHalfW = [];
+  DATA.ways.forEach(function (w, wi) {
+    var dense = wayDense[wi];
+    /* 半幅は描画と一致させる：本線リボン0.115/2、ランプ0.07/2、筒の半径0.1 */
+    var halfW = w.k === 2 ? 0.1 : w.k === 1 ? 0.035 : 0.0575;
+    for (var s = 0; s < dense.length - 1; s++) {
+      if (dense[s] === dense[s + 1]) continue;
+      pickSegA.push(dense[s]); pickSegB.push(dense[s + 1]);
+      pickSegGroup.push(w.g); pickSegKind.push(w.k);
+      pickSegClosed.push(w.c ? 1 : 0);
+      pickSegName.push(w.n == null ? -1 : w.n);
+      pickSegHalfW.push(halfW);
+    }
+  });
+  pickSegA = new Int32Array(pickSegA);
+  pickSegB = new Int32Array(pickSegB);
+  pickSegGroup = new Int16Array(pickSegGroup);
+  pickSegKind = new Int8Array(pickSegKind);
+  pickSegClosed = new Int8Array(pickSegClosed);
+  pickSegName = new Int32Array(pickSegName);
+  pickSegHalfW = new Float32Array(pickSegHalfW);
+  var pickScrX = new Float32Array(px.length);
+  var pickScrY = new Float32Array(px.length);
+  var pickScrW = new Float32Array(px.length);
+  var pickMatrix = new THREE.Matrix4();
+  function pickRouteAt(clientX, clientY) {
+    camera.updateMatrixWorld();
+    pickMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    var e = pickMatrix.elements;
+    var W = window.innerWidth, Hh = window.innerHeight;
+    for (var i = 0; i < px.length; i++) {
+      var x = px[i], y = H[i] * heightScale, z = pz[i];
+      var cw = e[3] * x + e[7] * y + e[11] * z + e[15];
+      pickScrW[i] = cw;
+      if (cw > 0.05) {
+        pickScrX[i] = ((e[0] * x + e[4] * y + e[8] * z + e[12]) / cw * 0.5 + 0.5) * W;
+        pickScrY[i] = (-(e[1] * x + e[5] * y + e[9] * z + e[13]) / cw * 0.5 + 0.5) * Hh;
+      }
+    }
+    /* 画面px／ワールド単位（1単位≒1km）。半幅をpxへ換算するのに使う */
+    var focalPx = (Hh / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    var best = null, bestScore = Infinity, bestDist = Infinity, bestPri = Infinity;
+    for (var s = 0; s < pickSegA.length; s++) {
+      var a = pickSegA[s], b = pickSegB[s];
+      if (pickScrW[a] <= 0.05 || pickScrW[b] <= 0.05) continue;
+      var ax = pickScrX[a], ay = pickScrY[a];
+      var dx = pickScrX[b] - ax, dy = pickScrY[b] - ay;
+      var len2 = dx * dx + dy * dy;
+      var t = len2 > 0 ? ((clientX - ax) * dx + (clientY - ay) * dy) / len2 : 0;
+      t = t < 0 ? 0 : t > 1 ? 1 : t;
+      var dist = Math.hypot(clientX - (ax + dx * t), clientY - (ay + dy * t));
+      var wClosest = pickScrW[a] + (pickScrW[b] - pickScrW[a]) * t;
+      var halfWPx = pickSegHalfW[s] * focalPx / Math.max(wClosest, 0.05);
+      var score = Math.max(0, dist - halfWPx);
+      if (score > PICK_TOLERANCE_PX) continue;
+      var pri = (pickSegKind[s] === 0 ? 0 : pickSegKind[s] === 2 ? 1 : 2) +
+        (pickSegClosed[s] ? 3 : 0);
+      if (score < bestScore - 0.5 ||
+          (Math.abs(score - bestScore) <= 0.5 &&
+            (dist < bestDist - 0.5 ||
+              (Math.abs(dist - bestDist) <= 0.5 && pri < bestPri)))) {
+        bestScore = score; bestDist = dist; bestPri = pri;
+        best = {
+          group: pickSegGroup[s], kind: pickSegKind[s],
+          closed: !!pickSegClosed[s],
+          name: pickSegName[s] >= 0 ? DATA.names[pickSegName[s]] : null,
+          dist: dist, score: score
+        };
+      }
+    }
+    return best;
+  }
+
   /* 線・筒のタップ判定（ドラッグと区別）。
      最初から最後まで1本のポインター（左ボタン／一本指）で、
      ほとんど動かなかった場合だけタップとみなす。二本指の
@@ -2760,6 +2848,15 @@
       selectJunction(bestMarker);
       return;
     }
+    /* 路線は画面ピクセル距離で最寄りを選ぶ（ズームアウトでも
+       線から28px以内なら触れる。マーカー優先は上の判定のまま） */
+    var picked = pickRouteAt(e.clientX, e.clientY);
+    if (picked) {
+      select(picked.group, picked.name, picked.kind, picked.closed);
+      return;
+    }
+    /* 保険：カメラに極端に近い区間など投影を省いた線でも、
+       見えている線・筒に直接当たれば選ぶ */
     var ndc = new THREE.Vector2(
       (e.clientX / window.innerWidth) * 2 - 1,
       -(e.clientY / window.innerHeight) * 2 + 1
